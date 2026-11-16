@@ -44,6 +44,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
+  // Navbar border on scroll
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', function () {
+    if (navbar) navbar.classList.toggle('scrolled', window.pageYOffset > 10);
+  }, { passive: true });
+
   // Scrollspy: highlight the nav link for the section nearest the top of viewport
   const header = document.querySelector('.navbar');
   const headerHeight = () => (header ? header.offsetHeight : 0);
